@@ -338,10 +338,20 @@
                   "picker": {
                     "properties": {
                       "attribute": {
-                        "const": "brightness"
+                        "enum": [
+                          "brightness",
+                          "brightness_pct",
+                          "color_temp",
+                          "color_temp_kelvin"
+                        ]
                       },
                       "data_attribute": {
-                        "const": "brightness"
+                        "enum": [
+                          "brightness",
+                          "brightness_pct",
+                          "color_temp",
+                          "color_temp_kelvin"
+                        ]
                       },
                       "min": {
                         "type": "integer",
