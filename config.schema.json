@@ -336,33 +336,58 @@
                     "const": "light.turn_on"
                   },
                   "picker": {
-                    "properties": {
-                      "attribute": {
-                        "enum": [
-                          "brightness",
-                          "brightness_pct",
-                          "color_temp",
-                          "color_temp_kelvin"
-                        ]
+                    "allOf": [
+                      {
+                        "properties": {
+                          "attribute": {
+                            "$ref": "#/$defs/light_picker_attribute"
+                          },
+                          "data_attribute": {
+                            "$ref": "#/$defs/light_picker_attribute"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "max": {
+                            "type": "integer"
+                          }
+                        }
                       },
-                      "data_attribute": {
-                        "enum": [
-                          "brightness",
-                          "brightness_pct",
-                          "color_temp",
-                          "color_temp_kelvin"
-                        ]
-                      },
-                      "min": {
-                        "type": "integer",
-                        "minimum": 0
-                      },
-                      "max": {
-                        "type": "integer",
-                        "max": 255,
-                        "description": "Lights are not a percentage."
+                      {
+                        "if": {
+                          "properties": {
+                            "data_attribute": {
+                              "const": "brightness"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "max": {
+                              "maximum": 255,
+                              "description": "Brightness is not a percentage."
+                            }
+                          }
+                        },
+                        "else": {
+                          "if": {
+                            "properties": {
+                              "data_attribute": {
+                                "const": "brightness_pct"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "max": {
+                                "maximum": 100
+                              }
+                            }
+                          }
+                        }
                       }
-                    }
+                    ]
                   }
                 }
               }
@@ -681,6 +706,15 @@
             }
           }
         }
+      ]
+    },
+    "light_picker_attribute": {
+      "type": "string",
+      "enum": [
+        "brightness",
+        "brightness_pct",
+        "color_temp",
+        "color_temp_kelvin"
       ]
     },
     "type": {
